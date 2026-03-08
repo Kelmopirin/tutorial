@@ -12,6 +12,7 @@ class Command(BaseCommand):
         for _ in range(10):
             firstname = random.choice(firstnames)
             lastname = random.choice(lastnames)
-            Member.objects.create(firstname=firstname, lastname=lastname)
+            phonenumber = random.randint(100000000, 999999999)  # Random 9-digit number
+            Member.objects.create(firstname=firstname, lastname=lastname, phonenumber=phonenumber)
         
         self.stdout.write(self.style.SUCCESS('Successfully seeded 10 members'))
