@@ -1,5 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from django.template import loader
 
 def members(request):
-    return HttpResponse("Welcome to the Members Home Page!")
+    template = loader.get_template('page.html')
+    return HttpResponse(template.render())
