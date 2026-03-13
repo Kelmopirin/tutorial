@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bejelentkezés</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <div class="login-card">
+        <h2>🔐 Bejelentkezés</h2>
+        <form action="/login" method="post">
+            <div class="input-group">
+                <label for="username">Felhasználónév vagy email cím</label>
+                <input type="text" id="username" name="username" 
+                       placeholder="pelda@email.hu vagy felhasznalonev" 
+                       required autocomplete="username">
+            </div>
+
+            <div class="input-group">
+                <label for="password">Jelszó</label>
+                <input type="password" id="password" name="password" 
+                       placeholder="••••••••" 
+                       required autocomplete="current-password">
+            </div>
+
+            <button type="submit">Belépés</button>
+
+            <div class="extra-links">
+                <a href="#">Elfelejtett jelszó?</a>
+                <a href="#">Regisztráció</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Megjegyzés: Az action="/login" csak példa, a működéshez szerveroldali feldolgozás szükséges. -->
+</body>
+</html>

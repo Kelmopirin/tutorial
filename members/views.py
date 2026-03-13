@@ -19,3 +19,6 @@ def details(request, id):
 def main(request):
     template = loader.get_template('main.html')
     return HttpResponse(template.render())
+def login(request):
+    template = loader.get_template('login.html')
+    return HttpResponse(template.render())
