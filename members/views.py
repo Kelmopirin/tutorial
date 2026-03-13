@@ -9,9 +9,6 @@ def members(request):
         'mymembers': mymembers,
     }
     return HttpResponse(template.render(context, request))
-def hello(request):
-    template = loader.get_template('page.html')
-    return HttpResponse(template.render())
 def details(request, id):
     mymember = Member.objects.get(id=id)
     template = loader.get_template('details.html')
@@ -19,3 +16,6 @@ def details(request, id):
         'mymember': mymember,
     }
     return HttpResponse(template.render(context, request))
+def main(request):
+    template = loader.get_template('main.html')
+    return HttpResponse(template.render())
